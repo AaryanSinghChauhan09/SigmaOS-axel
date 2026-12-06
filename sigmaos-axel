@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# sigmaos-axel — accelerated download helper for SigmaOS.
+# Multi-connection downloads via axel or aria2c.
+# Inspired by axel(1), aria2c(1), and wget/curl accelerators.
+#
+# Commands:
+#   sigmaos-axel get URL [OUT]       Download URL (multi-connection)
+#   sigmaos-axel info                Backend + version
+#   -h, --help                       Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 no backend.
+
+set -u
+PROG="sigmaos-axel"
+AXEL="${SIGMAOS_AXEL:-axel}"
+ARIA2="${SIGMAOS_ARIA2:-aria2c}"
+CONN="${SIGMAOS_AXEL_CONN:-4}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  get URL [OUT]    Download with $CONN connections
+  info             Show backend
+  -h, --help       Show this help
+EOF
+}
+
+pick() {
+    command -v "$AXEL" >/dev/null 2>&1 && { echo axel; return 0; }
+    command -v "$ARIA2" >/dev/null 2>&1 && { echo aria2; return 0; }
+    return 1
+}
+
+cmd_info() {
+    if pick >/dev/null; then pick; else echo "none"; return 2; fi
+}
+
+cmd_get() {
+    local url="${1:-}" out="${2:-}"
+    [[ -n "$url" ]] || { echo "Usage: $PROG get URL [OUT]" >&2; return 1; }
+    case "$(pick)" in
+        axel)  exec "$AXEL" -n "$CONN" ${out:+-o "$out"} "$url" ;;
+        aria2) exec "$ARIA2" -x "$CONN" -s "$CONN" ${out:+-d "$(dirname "$out")" -o "$(basename "$out")"} "$url" ;;
+        *) echo "$PROG: install axel or aria2 (sudo pacman -S axel)" >&2; return 2 ;;
+    esac
+}
+
+case "${1:-}" in
+    get)  shift; cmd_get "$@" ;;
+    info) cmd_info ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")   usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
