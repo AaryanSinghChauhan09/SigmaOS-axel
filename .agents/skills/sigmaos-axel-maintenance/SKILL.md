@@ -1,6 +1,6 @@
 ---
 name: sigmaos-axel-maintenance
-description: Maintain SigmaOS-axel (sigmaos): Accelerated multi-connection download helper (axel/aria2c backends)
+description: "Maintain SigmaOS-axel (sigmaos): Accelerated multi-connection download helper (axel/aria2c backends)"
 ---
 
 # SigmaOS-axel Maintenance & Parity Skill
