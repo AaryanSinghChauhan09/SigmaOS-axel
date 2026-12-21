@@ -1,12 +1,8 @@
 # Changelog
 
-All notable changes to `SigmaOS-axel` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Changed
 
-## [Unreleased]
-
-### Added
-
-- Initial SigmaOS component implementation: Accelerated multi-connection download helper (axel/aria2c backends)
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `3dc846d`)
+- Initial component: SigmaOS-axel (2026-12-06, `9766c6f`)
