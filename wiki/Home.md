@@ -4,7 +4,7 @@ Accelerated multi-connection download helper (axel/aria2c backends)
 
 ## Overview
 
-`SigmaOS-axel` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-axel` — Accelerated multi-connection download helper (axel/aria2c backends). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
