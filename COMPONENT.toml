@@ -2,6 +2,7 @@
 name = "SigmaOS-axel"
 kind = "tool"
 version = "0.1.0"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Accelerated multi-connection download helper (axel/aria2c backends)"
 
